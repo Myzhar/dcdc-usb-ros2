@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="title desc">
+  <title id="title">Lifecycle of the dcdc_usb node</title>
+  <desc id="desc">The node starts Unconfigured. Configure moves it to Inactive, activate moves it to Active, deactivate moves it back to Inactive and cleanup back to Unconfigured. Shutdown moves it to Finalized from any of these states. While Active the node reconnects to the converter automatically, without changing state.</desc>
+
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #212529; }
+    .title { font-size: 22px; font-weight: 700; }
+    .subtitle { font-size: 13px; fill: #495057; }
+    .box-title { font-size: 17px; font-weight: 700; text-anchor: middle; }
+    .box-sub { font-size: 13px; fill: #495057; text-anchor: middle; }
+    .link-label { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    .legend { font-size: 13px; }
+
+    .box { fill: #f8f9fa; stroke: #adb5bd; stroke-width: 1.5; }
+    .glow { stroke-width: 4; fill-opacity: 0.14; opacity: 0; }
+    .wire { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+    .up { stroke: #1c7ed6; }
+    .down { stroke: #e8590c; }
+    .end { stroke: #e03131; }
+    .token { fill: #212529; stroke: #fff; stroke-width: 2; opacity: 0; }
+
+    .s-unconfigured { animation: s-unconfigured 20s linear infinite; }
+    .s-inactive { animation: s-inactive 20s linear infinite; }
+    .s-active { animation: s-active 20s linear infinite; }
+    .s-finalized { animation: s-finalized 20s linear infinite; }
+    .t-configure { animation: t-configure 20s linear infinite; }
+    .m-configure { animation: m-configure 20s linear infinite; }
+    .t-activate { animation: t-activate 20s linear infinite; }
+    .m-activate { animation: m-activate 20s linear infinite; }
+    .t-deactivate { animation: t-deactivate 20s linear infinite; }
+    .m-deactivate { animation: m-deactivate 20s linear infinite; }
+    .t-cleanup { animation: t-cleanup 20s linear infinite; }
+    .m-cleanup { animation: m-cleanup 20s linear infinite; }
+    .t-shutdown { animation: t-shutdown 20s linear infinite; }
+    .m-shutdown { animation: m-shutdown 20s linear infinite; }
+    @keyframes s-unconfigured { 0% { opacity: 1; } 10.0% { opacity: 1; } 11.0% { opacity: 0; } 76.5% { opacity: 0; } 77.5% { opacity: 1; } 85.0% { opacity: 1; } 86.0% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes s-inactive { 0% { opacity: 0; } 16.5% { opacity: 0; } 17.5% { opacity: 1; } 27.5% { opacity: 1; } 28.5% { opacity: 0; } 61.5% { opacity: 0; } 62.5% { opacity: 1; } 70.0% { opacity: 1; } 71.0% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes s-active { 0% { opacity: 0; } 34.0% { opacity: 0; } 35.0% { opacity: 1; } 55.0% { opacity: 1; } 56.0% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes s-finalized { 0% { opacity: 0; } 91.5% { opacity: 0; } 92.5% { opacity: 1; } 100% { opacity: 1; } }
+    @keyframes t-configure { 0% { stroke-width: 2.5; } 9.0% { stroke-width: 2.5; } 10.0% { stroke-width: 5; } 17.5% { stroke-width: 5; } 18.5% { stroke-width: 2.5; } 100% { stroke-width: 2.5; } }
+    @keyframes t-activate { 0% { stroke-width: 2.5; } 26.5% { stroke-width: 2.5; } 27.5% { stroke-width: 5; } 35.0% { stroke-width: 5; } 36.0% { stroke-width: 2.5; } 100% { stroke-width: 2.5; } }
+    @keyframes t-deactivate { 0% { stroke-width: 2.5; } 54.0% { stroke-width: 2.5; } 55.0% { stroke-width: 5; } 62.5% { stroke-width: 5; } 63.5% { stroke-width: 2.5; } 100% { stroke-width: 2.5; } }
+    @keyframes t-cleanup { 0% { stroke-width: 2.5; } 69.0% { stroke-width: 2.5; } 70.0% { stroke-width: 5; } 77.5% { stroke-width: 5; } 78.5% { stroke-width: 2.5; } 100% { stroke-width: 2.5; } }
+    @keyframes t-shutdown { 0% { stroke-width: 2.5; } 84.0% { stroke-width: 2.5; } 85.0% { stroke-width: 5; } 92.5% { stroke-width: 5; } 93.5% { stroke-width: 2.5; } 100% { stroke-width: 2.5; } }
+    @keyframes m-configure { 0%, 9.99% { opacity: 0; transform: translate(300px, 215px); } 10.00% { opacity: 1; transform: translate(300px, 215px); } 17.50% { opacity: 1; transform: translate(464px, 215px); } 17.51%, 100% { opacity: 0; transform: translate(464px, 215px); } }
+    @keyframes m-activate { 0%, 27.49% { opacity: 0; transform: translate(730px, 215px); } 27.50% { opacity: 1; transform: translate(730px, 215px); } 35.00% { opacity: 1; transform: translate(894px, 215px); } 35.01%, 100% { opacity: 0; transform: translate(894px, 215px); } }
+    @keyframes m-deactivate { 0%, 54.99% { opacity: 0; transform: translate(900px, 275px); } 55.00% { opacity: 1; transform: translate(900px, 275px); } 62.50% { opacity: 1; transform: translate(736px, 275px); } 62.51%, 100% { opacity: 0; transform: translate(736px, 275px); } }
+    @keyframes m-cleanup { 0%, 69.99% { opacity: 0; transform: translate(470px, 275px); } 70.00% { opacity: 1; transform: translate(470px, 275px); } 77.50% { opacity: 1; transform: translate(306px, 275px); } 77.51%, 100% { opacity: 0; transform: translate(306px, 275px); } }
+    @keyframes m-shutdown { 0%, 84.99% { opacity: 0; transform: translate(170px, 340px); } 85.00% { opacity: 1; transform: translate(170px, 340px); } 87.85% { opacity: 1; transform: translate(170px, 520px); } 92.50% { opacity: 1; transform: translate(464px, 520px); } 92.51%, 100% { opacity: 0; transform: translate(464px, 520px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glow, .token, .wire { animation: none; }
+    }
+  </style>
+
+  <defs>
+    <marker id="arrow-up" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="8" refY="7" orient="auto"><path d="M0,1 L13,7 L0,13 Z" fill="#1c7ed6"/></marker>
+    <marker id="arrow-down" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="8" refY="7" orient="auto"><path d="M0,1 L13,7 L0,13 Z" fill="#e8590c"/></marker>
+    <marker id="arrow-end" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="8" refY="7" orient="auto"><path d="M0,1 L13,7 L0,13 Z" fill="#e03131"/></marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1200" height="640" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="50" class="title">dcdc_usb node lifecycle</text>
+  <text x="40" y="76" class="subtitle">The highlighted box is the current state · no transition changes the outputs of the converter</text>
+
+  <!-- Transitions -->
+  <path d="M300,215 L464,215" class="wire up t-configure" marker-end="url(#arrow-up)"/>
+  <text x="382" y="205" class="link-label">configure</text>
+  <path d="M730,215 L894,215" class="wire up t-activate" marker-end="url(#arrow-up)"/>
+  <text x="812" y="205" class="link-label">activate</text>
+  <path d="M900,275 L736,275" class="wire down t-deactivate" marker-end="url(#arrow-down)"/>
+  <text x="818" y="296" class="link-label">deactivate</text>
+  <path d="M470,275 L306,275" class="wire down t-cleanup" marker-end="url(#arrow-down)"/>
+  <text x="388" y="296" class="link-label">cleanup</text>
+  <path d="M170,340 L170,520 L464,520" class="wire end t-shutdown" marker-end="url(#arrow-end)"/>
+  <text x="317" y="510" class="link-label">shutdown</text>
+  <path d="M600,340 L600,469" class="wire end" marker-end="url(#arrow-end)"/>
+  <text x="646" y="412" class="link-label">shutdown</text>
+  <path d="M1030,340 L1030,520 L736,520" class="wire end" marker-end="url(#arrow-end)"/>
+  <text x="883" y="510" class="link-label">shutdown</text>
+
+  <!-- States -->
+  <rect x="40" y="160" width="260" height="180" rx="12" class="box"/>
+  <rect x="40" y="160" width="260" height="180" rx="12" class="glow s-unconfigured" fill="#868e96" stroke="#868e96"/>
+  <text x="170" y="194" class="box-title">Unconfigured [1]</text>
+  <text x="170" y="228" class="box-sub">Node created</text>
+  <text x="170" y="250" class="box-sub">No topic, no USB connection</text>
+  <rect x="470" y="160" width="260" height="180" rx="12" class="box"/>
+  <rect x="470" y="160" width="260" height="180" rx="12" class="glow s-inactive" fill="#f08c00" stroke="#f08c00"/>
+  <text x="600" y="194" class="box-title">Inactive [2]</text>
+  <text x="600" y="228" class="box-sub">Parameters loaded and validated</text>
+  <text x="600" y="250" class="box-sub">Topic created, nothing published</text>
+  <text x="600" y="272" class="box-sub">No USB connection</text>
+  <rect x="900" y="160" width="260" height="180" rx="12" class="box"/>
+  <rect x="900" y="160" width="260" height="180" rx="12" class="glow s-active" fill="#2f9e44" stroke="#2f9e44"/>
+  <text x="1030" y="194" class="box-title">Active [3]</text>
+  <text x="1030" y="228" class="box-sub">Converter polled over USB</text>
+  <text x="1030" y="250" class="box-sub">~/status published</text>
+  <text x="1030" y="272" class="box-sub">Control services available</text>
+  <text x="1030" y="294" class="box-sub">(only those enabled by parameters)</text>
+  <rect x="470" y="475" width="260" height="90" rx="12" class="box"/>
+  <rect x="470" y="475" width="260" height="90" rx="12" class="glow s-finalized" fill="#e03131" stroke="#e03131"/>
+  <text x="600" y="505" class="box-title">Finalized [4]</text>
+  <text x="600" y="529" class="box-sub">USB connection closed</text>
+  <text x="600" y="551" class="box-sub">Restart the node to use it again</text>
+
+  <!-- Notes -->
+  <text x="40" y="604" class="legend">Invalid parameters: configure fails and the node stays Unconfigured.</text>
+  <text x="40" y="624" class="legend">Converter missing or unplugged: the node stays Active, publishes ready = false and reconnects automatically.</text>
+
+  <!-- Moving tokens -->
+  <circle r="8" class="token m-configure"/>
+  <circle r="8" class="token m-activate"/>
+  <circle r="8" class="token m-deactivate"/>
+  <circle r="8" class="token m-cleanup"/>
+  <circle r="8" class="token m-shutdown"/>
+</svg>

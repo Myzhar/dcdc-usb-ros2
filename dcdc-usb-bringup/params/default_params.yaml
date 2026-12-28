@@ -1,0 +1,28 @@
+# config/default_params.yaml
+#
+# Example configuration file to configure a `dcdc_usb_component`
+
+/**:
+  ros__parameters:
+    general:
+      update_freq: 10.0 # Frequency of the status readings and of the `status` topic [Hz]
+      frame_id: 'dcdc_usb' # Frame id of the status messages
+      debug_mode: false # true to activate debug messages
+
+    comm:
+      timeout_msec: 1000 # Timeout of a single USB transaction [msec]
+      reconnect_interval_sec: 1.0 # Time between two connection attempts when the converter is not available [sec]
+
+    input:
+      critical_low: 12.3 # Below this input voltage the diagnostic status is ERROR [V]. Default for a 4S lithium battery
+      warning_low: 12.8 # Below this input voltage the diagnostic status is WARN [V]. Default for a 4S lithium battery
+
+    output:
+      nominal_voltage: 12.0 # Expected output voltage, as configured with the jumpers [V]. It does NOT change the output of the converter
+      tolerance: 0.3 # Outside of `expected voltage ± tolerance` the diagnostic status is ERROR [V]
+
+    control:
+      enabled: false # true to allow changing the output voltage with the `set_output_voltage` service
+      switches_enabled: false # true to allow switching the main output, the auxiliary output and the power switch with the services. WARNING: this can turn off the computer running the node
+      min_voltage: 11.4 # Requests below this value are rejected [V]. Must be >= 5.0
+      max_voltage: 12.6 # Requests above this value are rejected [V]. Must be <= 24.0. DO NOT exceed the rating of the powered devices

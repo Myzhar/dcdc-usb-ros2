@@ -1,0 +1,2 @@
+# Mini-Box DCDC-USB converter: allow the users of the `plugdev` group to access the device
+SUBSYSTEM=="usb", ATTR{idVendor}=="04d8", ATTR{idProduct}=="d003", MODE="0660", GROUP="plugdev", TAG+="uaccess"

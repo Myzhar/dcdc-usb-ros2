@@ -1,0 +1,15 @@
+# Change the output voltage of the converter.
+# The change is volatile: the value set with the jumpers is restored when the converter is power cycled.
+
+# Requested output voltage [V]
+float64 voltage
+---
+# True if the converter accepted the new value
+bool success
+
+# Result description
+string message
+
+# Set point sent to the converter [V], NaN on failure.
+# It can differ from the requested value because the converter only supports 256 discrete levels.
+float64 applied_voltage
