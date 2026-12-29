@@ -155,8 +155,8 @@ private:
   int _timeout_msec = 1000;             //!< Timeout of a single USB transaction [msec]
   double _reconnectInterval_sec = 1.0;  //!< Time between two connection attempts [sec]
 
-  double _inputCriticalLow = 12.3;  //!< [V]
-  double _inputWarningLow = 12.8;   //!< [V]
+  double _inputCriticalLow = 11.4;  //!< [V]
+  double _inputWarningLow = 12.0;   //!< [V]
   double _outputNominal = 12.0;     //!< Output voltage configured with the jumpers [V]
   double _outputTolerance = 0.3;    //!< [V]
 

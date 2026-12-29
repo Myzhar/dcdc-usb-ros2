@@ -28,11 +28,26 @@ def generate_launch_description():
     bringup_path = get_package_share_directory('dcdc_usb_bringup')
 
     cfg_path = LaunchConfiguration('cfg_path')
+    battery_guard = LaunchConfiguration('battery_guard')
+    guard_cfg_path = LaunchConfiguration('guard_cfg_path')
 
     declare_cfg_path_cmd = DeclareLaunchArgument(
         'cfg_path',
         default_value=os.path.join(bringup_path, 'params', 'default_params.yaml'),
         description='Custom configuration file'
+    )
+
+    declare_battery_guard_cmd = DeclareLaunchArgument(
+        'battery_guard',
+        default_value='true',
+        choices=['true', 'false'],
+        description='Shut down this computer when the battery is low'
+    )
+
+    declare_guard_cfg_path_cmd = DeclareLaunchArgument(
+        'guard_cfg_path',
+        default_value=os.path.join(bringup_path, 'params', 'battery_guard.yaml'),
+        description='Custom configuration file of the battery guard'
     )
 
     # Lifecycle manager node: configures and activates the DCDC-USB node
@@ -50,7 +65,9 @@ def generate_launch_description():
             os.path.join(bringup_path, 'launch', 'dcdc_usb.launch.py')),
         launch_arguments={
             'node_name': 'dcdc_usb',
-            'cfg_path': cfg_path
+            'cfg_path': cfg_path,
+            'battery_guard': battery_guard,
+            'guard_cfg_path': guard_cfg_path
         }.items()
     )
 
@@ -59,6 +76,8 @@ def generate_launch_description():
 
     # Launch arguments
     ld.add_action(declare_cfg_path_cmd)
+    ld.add_action(declare_battery_guard_cmd)
+    ld.add_action(declare_guard_cfg_path_cmd)
 
     # Launch Nav2 Lifecycle Manager
     ld.add_action(lc_mgr_node)

@@ -1,0 +1,18 @@
+# config/battery_guard.yaml
+#
+# Example configuration file for the `dcdc_usb_battery_guard` node, that shuts down the computer
+# when the battery is low
+
+/**:
+  ros__parameters:
+    battery:
+      shutdown_voltage: 11.4 # Below this voltage the shutdown procedure starts [V]. Default for a 4S LiFePO4 battery
+      hysteresis: 0.6 # The countdown stops if the voltage goes back over `shutdown_voltage + hysteresis` [V]. The voltage rises a little when the motors stop: it does not mean that the battery is charged
+      min_valid_voltage: 6.0 # Lower voltages are ignored [V]: the converter cannot work, so the computer has another power source
+      status_timeout_sec: 5.0 # The voltage is not available if no status is received for this time [sec]
+
+    shutdown:
+      confirm_time_sec: 10.0 # The voltage must be low for this time, to ignore the drops caused by the motors [sec]
+      grace_time_sec: 30.0 # Countdown for the other nodes to stop the robot and save the data [sec]
+      dry_run: false # true to test the node without shutting down the computer
+      command: ['sudo', '-n', '/usr/bin/systemctl', 'poweroff'] # Requires `scripts/allow_shutdown.sh`

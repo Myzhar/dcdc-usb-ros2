@@ -119,10 +119,12 @@ add_custom_target(all_${PROJECT_NAME}_files SOURCES ${all_files})
 ###############################################################################
 # SOURCES
 set(TOOLS_INC
+    ${CMAKE_CURRENT_SOURCE_DIR}/tools/include/dcdc_battery_logic.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tools/include/dcdc_win_avg.hpp
 )
 
 set(TOOLS_SRC
+    ${CMAKE_CURRENT_SOURCE_DIR}/tools/src/dcdc_battery_logic.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tools/src/dcdc_win_avg.cpp
 )
 
@@ -140,10 +142,12 @@ set(DRIVER_SRC
 
 set(COMPONENT_INC
     ${CMAKE_CURRENT_SOURCE_DIR}/include/visibility_control.hpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/component/include/battery_guard_component.hpp
     ${CMAKE_CURRENT_SOURCE_DIR}/component/include/dcdc_usb_component.hpp
 )
 
 set(COMPONENT_SRC
+    ${CMAKE_CURRENT_SOURCE_DIR}/component/src/battery_guard_component.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/component/src/dcdc_usb_component.cpp
 )
 
@@ -175,7 +179,9 @@ ament_target_dependencies(${PROJECT_NAME}
 )
 
 rclcpp_components_register_nodes(${PROJECT_NAME} "dcdc::DcdcUsbComponent")
+rclcpp_components_register_nodes(${PROJECT_NAME} "dcdc::BatteryGuardComponent")
 set(node_plugins "${node_plugins}dcdc::DcdcUsbComponent;$<TARGET_FILE:${PROJECT_NAME}>\n")
+set(node_plugins "${node_plugins}dcdc::BatteryGuardComponent;$<TARGET_FILE:${PROJECT_NAME}>\n")
 
 # Install components
 install(TARGETS ${PROJECT_NAME}
@@ -213,6 +219,14 @@ if(BUILD_TESTING)
     ${CMAKE_CURRENT_SOURCE_DIR}/driver/include
   )
   target_link_libraries(test_dcdc_usb_driver PkgConfig::LIBUSB)
+
+  ament_add_gtest(test_dcdc_battery_logic
+    test/test_dcdc_battery_logic.cpp
+    tools/src/dcdc_battery_logic.cpp
+  )
+  target_include_directories(test_dcdc_battery_logic PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/tools/include
+  )
 endif()
 
 ament_export_include_directories(include)

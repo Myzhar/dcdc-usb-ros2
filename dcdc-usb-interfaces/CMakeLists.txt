@@ -11,6 +11,7 @@ find_package(std_msgs REQUIRED)
 # Interfaces
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/DcdcUsbStatus.msg"
+  "msg/ShutdownStatus.msg"
   "srv/SetOutputVoltage.srv"
   DEPENDENCIES std_msgs
 )

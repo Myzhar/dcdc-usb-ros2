@@ -12,8 +12,13 @@ Unreleased
   default and restricted to a configurable range.
 * New ``set_output``, ``set_aux_output`` and ``set_power_switch`` services,
   disabled by default.
-* ``dcdc_usb_interfaces`` package with the ``DcdcUsbStatus`` message and the
-  ``SetOutputVoltage`` service.
+* New ``dcdc_usb_battery_guard`` node, to shut down the computer when the
+  battery is low. It starts with the driver: use ``battery_guard:=false`` to
+  disable it.
+* Default battery thresholds for a 4S LiFePO4 battery: warning at 12.0 V,
+  shutdown at 11.4 V.
+* ``dcdc_usb_interfaces`` package with the ``DcdcUsbStatus`` and
+  ``ShutdownStatus`` messages and the ``SetOutputVoltage`` service.
 * ``dcdc_usb_bringup`` package with the launch files and the default
   parameters.
 * udev rule, and scripts to install and remove it, to run the node without

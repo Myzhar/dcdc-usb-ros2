@@ -14,8 +14,8 @@
       reconnect_interval_sec: 1.0 # Time between two connection attempts when the converter is not available [sec]
 
     input:
-      critical_low: 12.3 # Below this input voltage the diagnostic status is ERROR [V]. Default for a 4S lithium battery
-      warning_low: 12.8 # Below this input voltage the diagnostic status is WARN [V]. Default for a 4S lithium battery
+      critical_low: 11.4 # Below this input voltage the diagnostic status is ERROR [V]. Default for a 4S LiFePO4 battery
+      warning_low: 12.0 # Below this input voltage the diagnostic status is WARN [V]. Default for a 4S LiFePO4 battery
 
     output:
       nominal_voltage: 12.0 # Expected output voltage, as configured with the jumpers [V]. It does NOT change the output of the converter
